@@ -132,8 +132,8 @@ Procure por `pip freeze`.
 
 | Operação | Método | URL | O que o cliente envia | Status de sucesso | O que o servidor devolve | Status de erro |
 |----------|--------|-----|------------------------|-------------------|--------------------------|----------------|
-| Listar | GET | /debts | nada | 200 | lista de livros | 500 |
-| Cadastrar | POST | /debts | json do debito | 201 (created) | debt criado e seu id |422 (dados invalidos) |
+| Listar | GET | /debts | nada | 200 | lista de dívidas | 500 |
+| Cadastrar | POST | /debts | JSON da dívida | 201 (created) | dívida criada, com seu id | 422 (dados inválidos) |
 | Excluir | DELETE | /debts/{id} | o id |204 (certo mas sem conteudo pra retornar) | nada | 404 |
 
 - [ ] Comparar o `debt_context.json` com o `schemas.py` e escolher **um único** formato de JSON.
