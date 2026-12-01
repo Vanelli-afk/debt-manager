@@ -88,10 +88,10 @@ Esses problemas foram confirmados executando o código. Você vai investigar e r
 
 ✅ **Tarefas**
 
-- [ ] Ativar o `.venv` no terminal.
-- [ ] Descobrir o que é o `uvicorn` e subir o servidor com recarga automática.
-- [ ] Abrir no navegador o endereço do servidor e depois `/docs`.
-- [ ] Criar um arquivo que liste as dependências do projeto.
+- [x] Ativar o `.venv` no terminal.
+- [x] Descobrir o que é o `uvicorn` e subir o servidor com recarga automática.
+- [x] Abrir no navegador o endereço do servidor e depois `/docs`.
+- [x] Criar um arquivo que liste as dependências do projeto.
 
 🤔 **Pense:** por que o `.venv` não vai para o Git? Como outra pessoa recria o ambiente?
 
@@ -132,9 +132,9 @@ Procure por `pip freeze`.
 
 | Operação | Método | URL | O que o cliente envia | Status de sucesso | O que o servidor devolve | Status de erro |
 |----------|--------|-----|------------------------|-------------------|--------------------------|----------------|
-| Listar | | | | | | |
-| Cadastrar | | | | | | |
-| Excluir | | | | | | |
+| Listar | GET | /debts | nada | 200 | lista de livros | 500 |
+| Cadastrar | POST | /debts | json do debito | 201 (created) | debt criado e seu id |422 (dados invalidos) |
+| Excluir | DELETE | /debts/{id} | o id |204 (certo mas sem conteudo pra retornar) | nada | 404 |
 
 - [ ] Comparar o `debt_context.json` com o `schemas.py` e escolher **um único** formato de JSON.
 
