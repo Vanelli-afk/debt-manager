@@ -1,18 +1,21 @@
 {
   "id": 1,
-  "cliente": {
-    "nome": "João da Silva",
-    "cpf": "12345678900",
-    "email": "joao@email.com"
+
+  "client": {
+  "name": "Miguel Vanelli",
+  "cpf": "670-119-230-96",
+  "email": "banelli_migue@example.com"
   },
-  "endereco": {
-    "cep": "88000000",
-    "numero": "120",
-    "complemento": "Apartamento 202"
+
+  "address": {
+    "zip_code": "92030-640",
+    "address_number": "104",
+    "complement": "First house of the street"
   },
-  "valor": 1500.00,
-  "descricao": "Compra de equipamentos",
-  "situacao": "Pendente",
-  "numero_processo": null,
-  "comprovante": null
+
+  "debt_amount": 1000,
+  "description": "Chicken selling",
+  "status": "Pending",
+  "court_case_number": null,
+  "receipt": null
 }
