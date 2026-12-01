@@ -1,0 +1,8 @@
+# Ambiente virtual (cada pessoa recria o seu)
+.venv/
+
+# Arquivos gerados automaticamente pelo Python
+__pycache__/
+
+# Enunciado do trabalho
+Trabalho M3.pdf
