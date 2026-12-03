@@ -105,3 +105,29 @@ frontend/
   style.css        estilos
   script.js        lógica do cliente
 ```
+
+## Próximas etapas
+
+Como evolução do projeto, estas etapas podem ser implementadas gradualmente:
+
+1. Corrigir e revisar os fluxos de cadastro e exclusão, incluindo respostas de erro da API.
+2. Validar o formato do CPF e melhorar as mensagens de validação no formulário.
+3. Adicionar testes para os schemas e para as operações GET, POST e DELETE.
+4. Melhorar a busca e a navegação dos registros, por exemplo com filtros e paginação quando o volume de dados justificar.
+5. Preparar a aplicação para publicação, configurando URLs, CORS e armazenamento de forma adequada ao ambiente de produção.
+6. Integrar um agente de IA para consultar dívidas usando linguagem natural, com acesso somente de leitura.
+
+## Integração futura com agente de IA
+
+Uma integração possível é permitir perguntas como “quais dívidas estão pendentes?” ou “encontre a dívida pelo número do processo”. O agente interpretaria a pergunta e consultaria uma rota de busca da API; o backend aplicaria os filtros e devolveria apenas os campos necessários para responder.
+
+Uma implementação gradual poderia seguir este fluxo:
+
+1. Criar uma rota de consulta, por exemplo `GET /debts/search`, com filtros explícitos como situação, faixa de valor ou número do processo.
+2. Fazer o backend validar os parâmetros e construir a consulta no SQLite. A busca deve retornar somente os dados necessários, evitando expor CPF, e-mail, endereço ou comprovante quando não forem relevantes.
+3. Definir uma ferramenta de consulta para o agente que aceite critérios estruturados e chame essa rota. O agente deve explicar os resultados com base apenas nos registros retornados e indicar quando não encontrar correspondências.
+4. Restringir a primeira versão a consultas. O agente não deve cadastrar nem excluir dívidas. Qualquer ação de escrita exigiria uma etapa separada de autorização e confirmação explícita.
+5. Antes de disponibilizar dados reais, implementar autenticação e autorização no servidor, limitar o acesso aos registros permitidos e registrar consultas relevantes. A chave da integração com o provedor de IA deve ficar no backend, nunca no JavaScript do navegador.
+6. Testar buscas com resultados, sem resultados e com critérios ambíguos, além de conferir que os dados pessoais desnecessários não aparecem nas respostas.
+
+Essa integração é uma proposta para uma etapa futura; o sistema atual não inclui um agente de IA nem uma rota de busca especializada.
