@@ -1,35 +1,32 @@
-from sqlalchemy import create_engine, Column, Integer, Decimal, String, ForeignKey
-from sqlalchemy.orm import declarative_base, relationship
+# Modelo do banco: uma única tabela "debts" com todos os campos da dívida.
+import os
+from sqlalchemy import create_engine, Column, Integer, Float, String, Text
+from sqlalchemy.orm import declarative_base
 
-db = create_engine("sqlite:///backend/database/data.db")
+# 1: usei "os" pra garantir que a pasta do banco existe e crio a conexão com o arquivo SQLite (rodar o servidor dentro de backend/)
+os.makedirs("database", exist_ok=True)
+db = create_engine("sqlite:///database/data.db")
 
 Base = declarative_base()
-
-class Client(Base):
-    __tablename__ = "clients"
-
-    id = Column("id", Integer, primary_key=True, index=True, autoincrement=True)
-    name = Column("name", String, nullable=False)
-    cpf = Column("cpf", String, nullable=False)
-    email = Column("email", String, nullable=False)
-
-    address = relationship("Adress", uselist=False)
-
-class Address(Base):
-    __tablename__ = "addresses"
-
-    id = Column("id", Integer, primary_key=True, autoincrement=True)
-    zip_code = Column("zip_code", String, nullable=True)       
-    number = Column("number", String, nullable=True)
-    complement = Column("complement", String, nullable=True)
-
-    client_id = Column("client_id", Integer, ForeignKey("clients.id"), unique=True) 
 
 class Debt(Base):
     __tablename__ = "debts"
 
-    id = Column("id", Integer, primary_key=True, index=True, autoincrement=True)
-    client = Column("client_id", ForeignKey("clients.id"))
-    amount = Column("amount", Decimal(10, 2), nullable=False)
-    description = Column("description", String, nullable=False)
-    context = Column("context", String, nullable=False)
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    # Obrigatórios
+    client_name = Column(String, nullable=False)
+    client_cpf = Column(String, nullable=False)
+    client_email = Column(String, nullable=False)
+    debt_amount = Column(Float, nullable=False)
+    description = Column(String, nullable=False)
+    status = Column(String, nullable=False)  # "Pending" ou "Paid"
+    # Opcionais
+    zip_code = Column(String)
+    address_number = Column(String)
+    complement = Column(String)
+    court_case_number = Column(String)
+    receipt = Column(Text)  # PDF convertido em texto base64
+
+
+# Passo 2: cria a tabela no arquivo se ela ainda não existir
+Base.metadata.create_all(db)

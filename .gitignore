@@ -6,3 +6,6 @@ __pycache__/
 
 # Enunciado do trabalho
 Trabalho M3.pdf
+
+# Banco gerado pelo servidor
+backend/database/data.db
