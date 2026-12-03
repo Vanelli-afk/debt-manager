@@ -7,8 +7,9 @@ from dependencies import get_session
 
 app = FastAPI()
 
-# Libera o acesso do cliente web, que roda em outra porta (CORS)
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+# Libera o acesso só para o cliente web (porta 5500) e só para os métodos usados (CORS)
+app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5500"],
+                   allow_methods=["GET", "POST", "DELETE"], allow_headers=["Content-Type"])
 
 
 def debt_to_json(d):
