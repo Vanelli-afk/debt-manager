@@ -9,3 +9,9 @@ Trabalho M3.pdf
 
 # Banco gerado pelo servidor
 backend/database/data.db
+
+# Materiais de estudo (só locais)
+AGENTS.md
+RESPOSTAS.md
+GUIA.md
+API.md
